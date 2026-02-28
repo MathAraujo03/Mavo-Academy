@@ -1,0 +1,26 @@
+import React, { createContext, useContext, useState } from 'react';
+
+interface UIContextType {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+}
+
+const UIContext = createContext<UIContextType | undefined>(undefined);
+
+export const UIProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [activeTab, setActiveTab] = useState('dashboard');
+
+  return (
+    <UIContext.Provider value={{ activeTab, setActiveTab }}>
+      {children}
+    </UIContext.Provider>
+  );
+};
+
+export const useUI = () => {
+  const context = useContext(UIContext);
+  if (context === undefined) {
+    throw new Error('useUI must be used within a UIProvider');
+  }
+  return context;
+};
