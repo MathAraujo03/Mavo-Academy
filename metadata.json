@@ -1,0 +1,7 @@
+{
+  "name": "Mavo Academy",
+  "description": "Sistema acadêmico completo para gestão educacional, financeira e administrativa.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
